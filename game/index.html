@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRINE DUEL — a three-lane card duel</title>
+<meta name="description" content="TRINE DUEL: commit cards to three lanes, build suit pairs, trios and runs, read your rival's intent, and clash for life. A complete offline card game.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" aria-label="TRINE DUEL game board">
+  <header id="foe-bar">
+    <div class="duelist foe-id">
+      <div class="avatar foe-avatar" aria-hidden="true">V</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">Vex, the Rival</div>
+        <div class="life-track"><div id="foe-life-fill" class="life-fill foe-fill"></div></div>
+      </div>
+      <div class="life-num"><span id="foe-life">22</span><small>life</small></div>
+    </div>
+    <div id="intent" class="intent" role="status"></div>
+    <div id="foe-hand" class="foe-hand" aria-label="Rival's hand"></div>
+    <div class="round-box">
+      <div id="round-label">Round 1 / 9</div>
+      <div id="deck-label" class="deck-label"></div>
+      <button id="mute-btn" class="icon-btn" title="Toggle sound (M)" aria-label="Toggle sound">♪</button>
+    </div>
+  </header>
+
+  <main id="lanes" aria-label="Three lanes"></main>
+
+  <section id="player-bar">
+    <div class="duelist you-id">
+      <div class="avatar you-avatar" aria-hidden="true">◆</div>
+      <div class="duelist-meta">
+        <div class="duelist-name">You</div>
+        <div class="life-track"><div id="you-life-fill" class="life-fill you-fill"></div></div>
+      </div>
+      <div class="life-num"><span id="you-life">24</span><small>life</small></div>
+    </div>
+    <div class="energy-box">
+      <div class="energy-label">Energy</div>
+      <div id="energy-pips" class="energy-pips"></div>
+      <div id="energy-num" class="energy-num"></div>
+    </div>
+    <div id="message" class="message" role="status"></div>
+    <div class="actions">
+      <button id="discard-btn" class="btn btn-ghost" title="Burn the selected card for +1 energy, once per round (D)">Burn card +1⚡</button>
+      <button id="end-btn" class="btn btn-primary" title="End your turn and clash (Space)">Clash! ▸</button>
+    </div>
+  </section>
+
+  <section id="hand-wrap">
+    <div id="hand" aria-label="Your hand"></div>
+    <div class="hand-hint">Click a card, then a lane &nbsp;·&nbsp; keys <b>1–7</b> select, <b>Q W E</b> play to lane, <b>Space</b> clash, <b>D</b> burn, <b>M</b> mute, <b>R</b> restart</div>
+  </section>
+
+  <div id="banner" class="banner hidden" aria-live="polite"></div>
+
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-suits" aria-hidden="true">
+        <span class="ts tide">≈</span><span class="ts stone">■</span><span class="ts gale">▲</span><span class="ts bloom">✿</span>
+      </div>
+      <h1>TRINE&nbsp;DUEL</h1>
+      <p class="tagline">Three lanes. One rival. Every card a wager.</p>
+      <div class="rules-grid">
+        <div class="rule"><b>Commit</b><span>Spend energy to play cards into the Ridge, the Ford and the Hollow — up to 3 per lane.</span></div>
+        <div class="rule"><b>Combine</b><span>Same-suit pair <b>+2</b>, trio <b>+5</b>, a run of three values <b>+4</b>. Lane affinity suit fights at <b>+1</b> each.</span></div>
+        <div class="rule"><b>Clash</b><span>Higher lane power deals the difference as damage. Win lanes, drain Vex from 22 life to 0 before she drains your 24.</span></div>
+        <div class="rule"><b>Read her</b><span>Vex telegraphs her strongest lane each round. Counter it — or concede it and crush the other two.</span></div>
+      </div>
+      <button id="start-btn" class="btn btn-primary btn-big">Begin the duel ▸</button>
+      <p class="title-keys">Mouse or keyboard · 1–7 select · Q W E play · Space clash · D burn a card for +1 energy</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <div id="end-glyph" class="end-glyph" aria-hidden="true">◆</div>
+      <h1 id="end-title">Victory</h1>
+      <p id="end-text" class="tagline"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <button id="rematch-btn" class="btn btn-primary btn-big">Rematch ▸</button>
+      <p class="title-keys">Press R for a rematch</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
